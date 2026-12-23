@@ -1,0 +1,84 @@
+:root{--night:#101a33;--night2:#1b2a4d;--butter:#ffc555;--cream:#fff1d2;--tomato:#ef5a43;--mint:#79c2b0;--ink:#2a2233;
+--display:"Phudu","Be Vietnam Pro",sans-serif;--text:"Be Vietnam Pro",system-ui,sans-serif;--hand:"Patrick Hand",cursive}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font:400 1rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.15;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+
+.sound{position:fixed;z-index:9;top:12px;right:12px;padding:8px 14px;border:0;border-radius:99px;background:#0b1226cc;color:var(--cream);font-size:.85rem}
+
+/* sân khấu */
+.stage{--lit:0;position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto auto;overflow:hidden;isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.glow{position:absolute;z-index:-2;inset:0;opacity:var(--lit);transition:opacity .5s;background:radial-gradient(circle at 50% 58%,#d98a3c 0,#8d4a3c 26%,#3d2c4a 52%,transparent 78%)}
+.say{align-self:center;text-align:center;padding:64px 20px 16px;transition:opacity .6s}
+.say h1{font-size:clamp(2.2rem,8vw,4.4rem)}
+.say p{margin-top:10px;font-size:1.1rem}
+.stage[data-phase=stars] .say{align-self:end;padding-bottom:20px}
+.stage[data-phase=stars] .say h1{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:600;color:var(--butter)}
+.cake{display:block;width:min(400px,86vw,62vh);margin:0 auto -14px;overflow:visible;position:relative;z-index:1}
+.cake .body{opacity:calc(.22 + .78*var(--lit));transition:opacity .5s}
+.stage[data-phase=stars] .cake{width:min(250px,56vw,34vh)}
+.candle{outline-offset:4px}
+.stage[data-phase=lit] .candle{cursor:pointer}
+.candle .wax{opacity:calc(.35 + .65*var(--lit));transition:opacity .5s}
+.flame{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s,opacity .25s}
+.candle.on .flame{opacity:1;transform:none}
+.candle.on .flame path{animation:flick 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.candle:nth-child(2n) .flame path{animation-duration:.8s}
+@keyframes flick{0%{transform:rotate(-3deg) scaleY(.94)}60%{transform:rotate(3deg) scaleY(1.06)}to{transform:rotate(-1deg)}}
+.smoke{opacity:0;fill:none;stroke:#c9d3e6;stroke-width:2.5;stroke-linecap:round}
+.candle.out .smoke{animation:smoke 1.8s ease-out}
+@keyframes smoke{0%{opacity:.8;transform:none}to{opacity:0;transform:translateY(-34px)}}
+.table{background:#0b1226;padding:34px 20px 26px;text-align:center;min-height:158px}
+.btn{border:0;border-radius:12px;padding:14px 26px;margin:4px;background:var(--butter);color:var(--ink);font-weight:600;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn.quiet{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.hint{margin-top:8px;font-size:.9rem;color:#c3cde2;min-height:1.6em}
+
+/* thư */
+.desk{background:var(--mint);padding:clamp(56px,10vw,110px) 18px;overflow:hidden}
+.letter{position:relative;max-width:620px;margin:auto;padding:clamp(28px,6vw,60px);background:#fffaf0;color:var(--ink);font:400 1.4rem/1.6 var(--hand);transform:rotate(-1deg);box-shadow:0 18px 30px -14px #1b4a4066}
+.letter h2{font-size:clamp(1.8rem,6vw,2.6rem);color:#c53a25;margin-bottom:20px;overflow-wrap:anywhere}
+#body p{margin-bottom:1em;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+#body p.in{opacity:1;transform:none}
+.sign{text-align:right;font-size:1.6rem;color:#c53a25}
+.photos{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:900px;margin:0 auto 48px}
+.photos figure{background:#fffaf0;color:var(--ink);padding:10px 10px 12px;width:min(230px,42vw);box-shadow:0 12px 22px -12px #1b4a4099}
+.photos figure:nth-child(odd){transform:rotate(-3deg)}.photos figure:nth-child(even){transform:rotate(2deg) translateY(10px)}
+.photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.photos figcaption{font:1.1rem/1.3 var(--hand);text-align:center;margin-top:8px}
+
+/* phiếu quà */
+.gift{overflow:hidden;background:var(--night);padding:clamp(56px,10vw,110px) 18px 48px;text-align:center}
+.ticket{--hole:var(--night);position:relative;display:grid;grid-template-columns:130px 1fr;max-width:720px;margin:auto;background:var(--tomato);color:var(--ink);text-align:left;border-radius:14px}
+.stub{display:grid;place-content:center;text-align:center;border-right:3px dashed var(--hole);font-family:var(--display);font-weight:600;position:relative}
+.stub b{font-size:5rem;line-height:1;font-weight:800}
+.stub::before,.stub::after{content:"";position:absolute;right:-16px;width:28px;height:28px;border-radius:50%;background:var(--hole)}
+.stub::before{top:-14px}.stub::after{bottom:-14px}
+.ticket .main{padding:34px clamp(20px,5vw,40px);min-width:0}
+.ticket h2{font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:6px}
+.ticket label{display:block;font-weight:600;margin:20px 0 6px}
+textarea{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:#fffaf0;color:var(--ink);font:400 1.3rem/1.4 var(--hand);resize:vertical;margin-bottom:12px}
+textarea::placeholder{color:#6d6472}
+.ticket :focus-visible{outline-color:var(--ink)}
+.trap{position:absolute;left:-9999px}
+.ticket .btn{margin:4px 8px 4px 0}
+.status{font-weight:600}.status:not(:empty){margin:8px 0}
+.done .main{padding-bottom:84px}
+blockquote{margin-top:8px;font:400 1.6rem/1.4 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere}
+.stamp{position:absolute;right:26px;bottom:18px;padding:4px 16px;border:4px solid var(--ink);border-radius:8px;font:800 1.5rem var(--display);transform:rotate(-8deg);animation:stamp .35s ease-in}
+@keyframes stamp{from{transform:rotate(-20deg) scale(2.6);opacity:0}}
+.again{margin-top:40px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px}
+@media(max-width:560px){
+ .ticket{grid-template-columns:1fr}
+ .stub{border-right:0;border-bottom:3px dashed var(--hole);padding:14px;display:flex;gap:10px;align-items:center;justify-content:center;font-size:1.3rem}
+ .stub b{font-size:3rem}
+ .stub::before,.stub::after{top:auto;bottom:-16px}
+ .stub::before{left:-14px;right:auto}.stub::after{right:-14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

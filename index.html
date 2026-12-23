@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101a33">
+<title>Có người thắp nến chờ cậu</title>
+<meta property="og:title" content="Có người thắp nến chờ cậu">
+<meta property="og:description" content="Mở ra, bật loa lên nhé.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101a33'/><path d='M16 4c5 6 5 11 0 12-5-1-5-6 0-12z' fill='%23ffc555'/><rect x='13' y='17' width='6' height='12' fill='%23ef5a43'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Patrick+Hand&family=Phudu:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="sound" class="sound" type="button" aria-pressed="true">Nhạc: bật</button>
+
+<main>
+<section id="stage" class="stage" data-phase="dark">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="say" aria-live="polite">
+    <h1 id="title">Tối quá nhỉ?</h1>
+    <p id="sub">Bật loa lên, rồi thắp nến giúp tớ.</p>
+  </div>
+
+  <svg id="cake" class="cake" viewBox="0 0 400 270" role="group" aria-label="Bánh sinh nhật">
+    <g class="body">
+      <ellipse cx="200" cy="250" rx="178" ry="17" fill="#dfe9ea"/>
+      <ellipse cx="200" cy="246" rx="150" ry="11" fill="#a9bfc6"/>
+      <path d="M58 176v62c0 10 64 16 142 16s142-6 142-16v-62z" fill="#ef5a43"/>
+      <path d="M58 206c40 12 244 12 284 0v13c-40 12-244 12-284 0z" fill="#fff1d2"/>
+      <path d="M58 176C58 165.0 121.9 156 200.0 156S342 165.0 342 176v12c0 16 -21.2 16 -21.2 0c0 -7 -8 -7 -8 0c0 30 -21.2 30 -21.2 0c0 -7 -8 -7 -8 0c0 14 -21.2 14 -21.2 0c0 -7 -8 -7 -8 0c0 24 -21.2 24 -21.2 0c0 -7 -8 -7 -8 0c0 34 -21.2 34 -21.2 0c0 -7 -8 -7 -8 0c0 15 -21.2 15 -21.2 0c0 -7 -8 -7 -8 0c0 28 -21.2 28 -21.2 0c0 -7 -8 -7 -8 0c0 14 -21.2 14 -21.2 0c0 -7 -8 -7 -8 0c0 26 -21.2 26 -21.2 0c0 -7 -8 -7 -8 0c0 16 -21.2 16 -21.2 0z" fill="#fff1d2"/>
+      <path d="M104 118v46c0 8 43 12 96 12s96-4 96-12v-46z" fill="#79c2b0"/>
+      <path d="M104 118C104 109.8 147.2 103 200.0 103S296 109.8 296 118v9c0 14 -20.6 14 -20.6 0c0 -7 -8 -7 -8 0c0 26 -20.6 26 -20.6 0c0 -7 -8 -7 -8 0c0 12 -20.6 12 -20.6 0c0 -7 -8 -7 -8 0c0 30 -20.6 30 -20.6 0c0 -7 -8 -7 -8 0c0 14 -20.6 14 -20.6 0c0 -7 -8 -7 -8 0c0 24 -20.6 24 -20.6 0c0 -7 -8 -7 -8 0c0 14 -20.6 14 -20.6 0z" fill="#fff1d2"/>
+      <g fill="#ffc555"><circle cx="86" cy="229" r="5"/><circle cx="143" cy="236" r="5"/><circle cx="200" cy="238" r="5"/><circle cx="257" cy="236" r="5"/><circle cx="314" cy="229" r="5"/></g>
+    </g>
+    <g id="candles"></g>
+  </svg>
+
+  <div class="table">
+    <button id="main" class="btn" type="button">Quẹt diêm</button>
+    <button id="mic" class="btn quiet" type="button" hidden>Thổi thật bằng micro</button>
+    <p id="hint" class="hint"></p>
+  </div>
+</section>
+
+<div id="after" hidden>
+  <section class="desk" aria-label="Thư chúc mừng">
+    <div id="photos" class="photos" hidden></div>
+    <article class="letter">
+      <h2>Gửi <span id="to"></span>,</h2>
+      <div id="body"></div>
+      <p class="sign" id="from"></p>
+    </article>
+  </section>
+
+  <section class="gift">
+    <form id="form" class="ticket">
+      <div class="stub" aria-hidden="true"><b>1</b><span>món quà</span></div>
+      <div class="main">
+        <h2>Phiếu đổi quà</h2>
+        <p>Cậu muốn quà gì? Viết vào đây, tớ sẽ nhận được ngay.</p>
+        <label for="wish">Món quà cậu muốn</label>
+        <textarea id="wish" name="wish" rows="3" maxlength="1000" required placeholder="Càng cụ thể càng dễ mua: màu, size, link…"></textarea>
+        <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" id="send" type="submit">Gửi điều ước</button>
+        <p id="status" class="status" role="status"></p>
+        <button class="btn quiet" id="copy" type="button" hidden>Chép nội dung</button>
+      </div>
+    </form>
+    <div id="done" class="ticket done" hidden tabindex="-1">
+      <div class="stub" aria-hidden="true"><b>1</b><span>món quà</span></div>
+      <div class="main">
+        <h2>Tớ nhận được rồi!</h2>
+        <p>Cậu đã ước:</p>
+        <blockquote id="wished"></blockquote>
+        <span class="stamp" aria-hidden="true">Đã nhận</span>
+      </div>
+    </div>
+    <button id="again" class="again" type="button">Thắp nến lại từ đầu</button>
+  </section>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
