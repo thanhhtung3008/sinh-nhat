@@ -1,20 +1,20 @@
 // ===== CHỈ CẦN SỬA FILE NÀY =====
 const CONFIG = {
   // Tên bạn thân: các ngôi sao sẽ xếp thành tên này
-  TEN: "Bạn Thân",
+  TEN: "Anh Thư",
 
   // Tên của bạn, ký ở cuối thư
-  NGUOI_GUI: "Người bạn thân của cậu",
+  NGUOI_GUI: "Thanh Tùng",
 
   // Số nến trên bánh (1 đến 9)
   SO_NEN: 5,
 
   // Lời chúc: mỗi dòng trong ngoặc kép là một đoạn
   LOI_CHUC: [
-    "Chúc mừng sinh nhật cậu!",
-    "Cảm ơn cậu vì đã là bạn thân của tớ. Có những ngày chẳng có gì đặc biệt, vậy mà chỉ cần có cậu ở đó là thành ngày vui.",
-    "Tuổi mới, tớ chúc cậu luôn khỏe, ngủ đủ giấc, ăn ngon và làm được điều cậu đang ấp ủ. Hôm nào mệt thì cứ nghỉ, rồi gọi tớ.",
-    "Mong là nhiều năm nữa, tớ vẫn được ngồi cạnh cậu lúc cậu thổi nến.",
+    "Chúc mừng sinh nhật mày!",
+    "Bình thường tao không hay nói mấy câu sến, nên hôm nay nói một lần cho đủ: cảm ơn mày vì đã làm bạn thân của tao. Có những ngày chẳng có gì đặc biệt, vậy mà có mày ở đó là thành ngày vui.",
+    "Tuổi mới, chúc mày khỏe, ngủ đủ giấc, ăn ngon và làm được điều mày đang ấp ủ. Hôm nào mệt thì cứ nghỉ, rồi gọi tao.",
+    "Nhiều năm nữa, lúc mày thổi nến, tao vẫn muốn được ngồi cạnh. Để ăn bánh.",
   ],
 
   // Ảnh (không bắt buộc): chép ảnh vào thư mục "anh" rồi thêm dòng như mẫu

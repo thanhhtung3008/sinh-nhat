@@ -251,7 +251,7 @@ document.querySelectorAll("#body p").forEach(p => io.observe(p));
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const wish = $("wish").value.trim();
-  if (!wish) { $("status").textContent = "Cậu chưa viết món quà nào cả."; $("wish").focus(); return; }
+  if (!wish) { $("status").textContent = "Mày chưa viết món quà nào cả."; $("wish").focus(); return; }
   $("send").disabled = true; $("copy").hidden = true; $("status").textContent = "Đang gửi…";
   try {
     if (!CONFIG.ACCESS_KEY) throw new Error("Chưa điền ACCESS_KEY trong config.js");
@@ -272,14 +272,14 @@ $("form").addEventListener("submit", async e => {
     $("form").hidden = true; $("done").hidden = false; $("done").focus({ preventScroll: true });
   } catch (err) {
     console.error("Gửi thất bại:", err);
-    $("status").textContent = "Chưa gửi được. Cậu thử lại, hoặc chép nội dung rồi nhắn thẳng cho tớ nhé.";
+    $("status").textContent = "Chưa gửi được. Mày thử lại, hoặc chép nội dung rồi nhắn thẳng cho tao nhé.";
     $("copy").hidden = false;
   }
   $("send").disabled = false;
 });
 $("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText($("wish").value); $("status").textContent = "Đã chép. Dán vào tin nhắn gửi tớ nhé."; }
-  catch { $("wish").select(); $("status").textContent = "Nội dung đã được bôi đen, cậu chép giúp tớ nhé."; }
+  try { await navigator.clipboard.writeText($("wish").value); $("status").textContent = "Đã chép. Dán vào tin nhắn gửi tao nhé."; }
+  catch { $("wish").select(); $("status").textContent = "Nội dung đã được bôi đen, mày chép giúp tao nhé."; }
 });
 
 addEventListener("resize", layout);
