@@ -1,0 +1,1 @@
+Chép ảnh vào đây rồi khai báo trong config.js
